@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import {
   Heart,
@@ -8,7 +9,10 @@ import {
   Sparkles,
   Flower2,
   CalendarDays,
-  RotateCcw
+  RotateCcw,
+  Play,
+  Pause,
+  Wind
 } from "lucide-react";
 
 const categories = [
@@ -76,20 +80,62 @@ const getInitialData = () => {
 
 export default function App() {
   const [data, setData] = useState(getInitialData);
-
   const [focus, setFocus] = useState("Health");
 
   const [reflection, setReflection] = useState(
     data.reflection || ""
   );
 
-  const [date, setDate] = useState(
+  const [date] = useState(
     new Date().toLocaleDateString("en-US", {
       weekday: "long",
       month: "long",
       day: "numeric"
     })
   );
+
+  // MEDITATION TIMER STATE
+  const [meditationDuration, setMeditationDuration] = useState(10);
+  const [secondsLeft, setSecondsLeft] = useState(600);
+  const [isRunning, setIsRunning] = useState(false);
+
+  // COUNTDOWN FUNCTION
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const interval = setInterval(() => {
+      setSecondsLeft(previous => {
+        if (previous <= 1) {
+          setIsRunning(false);
+          return 0;
+        }
+        return previous - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
+  // FORMAT TIMER DISPLAY
+  const formatTime = () => {
+    const minutes = Math.floor(secondsLeft / 60);
+    const seconds = secondsLeft % 60;
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
+  // SELECT MEDITATION DURATION
+  const chooseMeditationTime = (minutes) => {
+    setIsRunning(false);
+    setMeditationDuration(minutes);
+    setSecondsLeft(minutes * 60);
+  };
+
+  // RESET MEDITATION
+  const resetMeditation = () => {
+    setIsRunning(false);
+    setSecondsLeft(meditationDuration * 60);
+  };
 
   useEffect(() => {
     localStorage.setItem(
@@ -274,6 +320,79 @@ export default function App() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* MEDITATION CLOCK */}
+
+      <section className="meditation-section">
+        <div className="meditation-heading">
+          <Wind size={25} />
+          <span className="eyebrow">MIND & BODY</span>
+        </div>
+
+        <h2>Find your calm.</h2>
+
+        <p className="meditation-description">
+          Take a break, slow down, and reconnect with yourself.
+        </p>
+
+        <div className="meditation-circle">
+          <div className={isRunning ? "breathing-orb active" : "breathing-orb"}>
+            <span>{formatTime()}</span>
+          </div>
+        </div>
+
+        <p className="meditation-guidance">
+          {secondsLeft === 0
+            ? "Your meditation session is complete. Well done!"
+            : isRunning
+              ? "Breathe in. Breathe out. Be present."
+              : "A little time for yourself goes a long way."}
+        </p>
+
+        <div className="meditation-presets">
+          {[5, 10, 15, 20].map(minutes => (
+            <button
+              key={minutes}
+              className={
+                meditationDuration === minutes
+                  ? "meditation-preset selected"
+                  : "meditation-preset"
+              }
+              onClick={() => chooseMeditationTime(minutes)}
+            >
+              {minutes} min
+            </button>
+          ))}
+        </div>
+
+        <div className="meditation-controls">
+          <button
+            className="meditation-start"
+            onClick={() => setIsRunning(true)}
+            disabled={isRunning || secondsLeft === 0}
+          >
+            <Play size={16} />
+            Start
+          </button>
+
+          <button
+            className="meditation-pause"
+            onClick={() => setIsRunning(false)}
+            disabled={!isRunning}
+          >
+            <Pause size={16} />
+            Pause
+          </button>
+
+          <button
+            className="meditation-reset"
+            onClick={resetMeditation}
+          >
+            <RotateCcw size={16} />
+            Reset
+          </button>
         </div>
       </section>
 
