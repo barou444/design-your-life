@@ -576,3 +576,79 @@ footer p {
     font-size: 36px;
   }
 }
+
+/* ==============================
+   DAILY MOTIVATIONAL QUOTES
+================================ */
+
+.daily-quote-card {
+  background: linear-gradient(
+    145deg,
+    #f3f0e8,
+    #e8eee5
+  );
+  border: 1px solid #e0e5d9;
+  border-radius: 24px;
+  padding: 40px 25px;
+  margin: 35px 0;
+  text-align: center;
+  color: #405b49;
+}
+
+.quote-icon {
+  color: #78977e;
+  margin-bottom: 15px;
+}
+
+.daily-quote-card h2 {
+  font-size: 28px;
+  margin: 12px 0 5px;
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  font-size: 75px;
+  line-height: 1;
+  color: #91ae94;
+  margin-top: 20px;
+}
+
+.daily-quote {
+  max-width: 600px;
+  margin: 0 auto 25px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.6;
+  font-style: italic;
+  color: #526f59;
+}
+
+.quote-divider {
+  width: 55px;
+  height: 2px;
+  background: #91ae94;
+  margin: 20px auto;
+}
+
+.quote-author {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #78977e;
+}
+
+.quote-footer {
+  color: #829184;
+  font-size: 14px;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .daily-quote-card {
+    padding: 30px 18px;
+  }
+
+  .daily-quote {
+    font-size: 20px;
+  }
+}
