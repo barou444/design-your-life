@@ -70,6 +70,21 @@ const categories = [
   }
 ];
 
+const dailyQuotes = [
+  "Small steps every day lead to meaningful change.",
+  "You are allowed to grow at your own pace.",
+  "Make today a reflection of the life you want to create.",
+  "Progress is more important than perfection.",
+  "Give yourself the same kindness you give others.",
+  "Every new day is another opportunity to begin.",
+  "Be present. Be grateful. Keep growing.",
+  "Your future is built by the choices you make today.",
+  "Take time to enjoy how far you have come.",
+  "A balanced life is created one intentional day at a time.",
+  "Believe in the value of the small things.",
+  "You don't have to do everything. Just do something meaningful."
+];
+
 const getInitialData = () => {
   try {
     return JSON.parse(localStorage.getItem("lifeDashboard")) || {};
@@ -79,6 +94,19 @@ const getInitialData = () => {
 };
 
 export default function App() {
+  
+const today = new Date();
+
+const quoteIndex = Math.floor(
+  Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  ) / 86400000
+) % dailyQuotes.length;
+
+const dailyQuote = dailyQuotes[quoteIndex];
+
   const [data, setData] = useState(getInitialData);
   const [focus, setFocus] = useState("Health");
 
@@ -395,6 +423,36 @@ export default function App() {
           </button>
         </div>
       </section>
+
+{/* DAILY MOTIVATION */}
+
+<section className="daily-quote-card">
+  <div className="quote-icon">
+    <Sparkles size={25} />
+  </div>
+
+  <span className="eyebrow">
+    YOUR DAILY INSPIRATION
+  </span>
+
+  <h2>A thought for today.</h2>
+
+  <div className="quote-mark">“</div>
+
+  <blockquote className="daily-quote">
+    {dailyQuote}
+  </blockquote>
+
+  <div className="quote-divider"></div>
+
+  <p className="quote-author">
+    A DAILY REMINDER
+  </p>
+
+  <p className="quote-footer">
+    Carry this thought with you today.
+  </p>
+</section>
 
       {/* WEEKLY FOCUS */}
 
